@@ -48,7 +48,7 @@ export interface ScrapedMap {
 }
 
 const API_URL = import.meta.env.VITE_API_URL;
-const ITEMS_PER_PAGE = import.meta.env.VITE_ITEMS_PER_PAGE;
+const ITEMS_PER_PAGE = 8;
 
 const App = () => {
   const [maps, setMaps] = useState<ScrapedMap[]>([]);

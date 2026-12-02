@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { ScrapedMap } from "./App";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const ITEMS_PER_PAGE = import.meta.env.ITEMS_PER_PAGE;
+const ITEMS_PER_PAGE = 8;
 
 type FooterProps = {
   filteredMaps: ScrapedMap[];
