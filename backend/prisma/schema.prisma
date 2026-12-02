@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model scraped_maps {
+  id        Int      @id @default(autoincrement())
+  link      String?  @db.VarChar(400)
+  title     String?  @db.VarChar(200)
+  category  String?  @db.VarChar(100)
+  address   String?  @db.VarChar(300)
+  phone     String?  @db.VarChar(100)
+  link_wa   String?  @db.VarChar(150)
+  timestamp DateTime @default(now()) @db.Timestamp(0)
+}
