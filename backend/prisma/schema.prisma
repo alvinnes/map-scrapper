@@ -17,3 +17,10 @@ model scraped_maps {
   link_wa   String?  @db.VarChar(150)
   timestamp DateTime @default(now()) @db.Timestamp(0)
 }
+
+model map_file {
+  id        Int      @id @default(autoincrement())
+  path      String   @db.VarChar(600)
+  filename  String   @db.VarChar(200)
+  upload_at DateTime @default(now()) @db.Timestamp(0)
+}

@@ -136,6 +136,28 @@
   }
 }
 
+@keyframes pagination-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pagination-enter {
+  animation: pagination-enter 300ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pagination-enter {
+    animation: none;
+  }
+}
+
 
 @layer base {
   * {
