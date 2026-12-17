@@ -30,7 +30,7 @@ const prisma = new PrismaClient({
   adapter: new PrismaMariaDb(databaseUrl),
 });
 
-app.get("/", getFile);
+app.get("/api/maps", getFile);
 app.post("/api/upload", upload.single("file_maps"), uplaodFile);
 
 app.use((error: Error, req: Request, res: Response, _next: NextFunction) => {

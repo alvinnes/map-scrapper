@@ -20,7 +20,7 @@ app.use("/uploads", express.static(uploadDirectory));
 const prisma = new PrismaClient({
     adapter: new PrismaMariaDb(databaseUrl),
 });
-app.get("/", getFile);
+app.get("/api/maps", getFile);
 app.post("/api/upload", upload.single("file_maps"), uplaodFile);
 app.use((error, req, res, _next) => {
     console.error(error);

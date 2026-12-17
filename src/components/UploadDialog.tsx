@@ -122,7 +122,7 @@ const UploadDialog = ({ onUploaded }: UploadDialogProps) => {
     formData.append("filename", trimmedFileName);
 
     try {
-      const upload = await fetch(`${url}/api/upload`, {
+      const upload = await fetch(url + "/api/upload", {
         method: "POST",
         body: formData,
       });

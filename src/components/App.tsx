@@ -47,7 +47,7 @@ const App = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(API_URL);
+      const response = await fetch(API_URL + '/api/maps');
       if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
       }
