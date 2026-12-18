@@ -9,12 +9,12 @@ datasource db {
 
 model scraped_maps {
   id        Int      @id @default(autoincrement())
-  link      String?  @db.VarChar(400)
+  link      String?  @db.VarChar(1000)
   title     String?  @db.VarChar(200)
   category  String?  @db.VarChar(100)
   address   String?  @db.VarChar(300)
   phone     String?  @db.VarChar(100)
-  link_wa   String?  @db.VarChar(150)
+  link_wa   String?  @db.VarChar(1000)
   timestamp DateTime @default(now()) @db.Timestamp(0)
 }
 
