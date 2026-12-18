@@ -214,13 +214,13 @@ const App = () => {
                 key={safePage}
                 className="animate-pagination-enter divide-y divide-white/8 text-center"
               >
-                {paginatedMaps.map((item) => (
+                {paginatedMaps.map((item, id) => (
                   <TableRow
-                    key={item.id}
+                    key={id}
                     className="border-white/8 transition-colors hover:bg-white/6"
                   >
                     <TableCell className="pl-6 font-mono text-xs text-zinc-400">
-                      #{item.id}
+                      #{(currentPage - 1) * ITEMS_PER_PAGE + id + 1}
                     </TableCell>
 
                     <TableCell className="max-w-55">
