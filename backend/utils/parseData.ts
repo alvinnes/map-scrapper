@@ -1,6 +1,7 @@
 import { parse } from "csv-parse/sync";
 import { readSheet } from "read-excel-file/node";
 import cleanText from "./cleanText.js";
+import { normalizeCategory } from "./category.js";
 
 type RawRow = Record<string, unknown>;
 
@@ -92,7 +93,7 @@ export const prepareScrapedMaps = (rows: RawRow[]): ScrapedMapInsert[] => {
     data.push({
       link,
       title: cleanText(row.title),
-      category: cleanText(row.category),
+      category: normalizeCategory(cleanText(row.category)),
       address: cleanText(row.address),
       phone,
       link_wa: createWhatsAppLink(phone),

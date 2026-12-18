@@ -1,6 +1,7 @@
 import { parse } from "csv-parse/sync";
 import { readSheet } from "read-excel-file/node";
 import cleanText from "./cleanText.js";
+import { normalizeCategory } from "./category.js";
 const WEBSITE_COLUMNS = ["website", "web_site", "url", "Website"];
 const INVALID_PHONE_VALUES = ["nan", "none", "null", "-"];
 const createWhatsAppLink = (phone) => {
@@ -71,7 +72,7 @@ export const prepareScrapedMaps = (rows) => {
         data.push({
             link,
             title: cleanText(row.title),
-            category: cleanText(row.category),
+            category: normalizeCategory(cleanText(row.category)),
             address: cleanText(row.address),
             phone,
             link_wa: createWhatsAppLink(phone),

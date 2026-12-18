@@ -81,7 +81,10 @@ const uplaodFile = async (req, res, next) => {
                         filename: requestedFileName,
                     },
                 }),
-                prisma.scraped_maps.createMany({ data: importRows }),
+                prisma.scraped_maps.createMany({
+                    data: importRows,
+                    skipDuplicates: true,
+                }),
             ]))[0]
             : await prisma.map_file.create({
                 data: {

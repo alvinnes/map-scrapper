@@ -7,3 +7,24 @@ export const getFile = async (req, res) => {
     const user = await prisma.scraped_maps.findMany();
     res.json(user);
 };
+export const markAsChatted = async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+        res.status(400).json({ ok: false, message: "ID data tidak valid." });
+        return;
+    }
+    const updated = await prisma.scraped_maps.update({
+        where: { id },
+        data: { chatted: req.body?.chatted !== false },
+    });
+    res.json({ ok: true, data: updated });
+};
+export const deleteMap = async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+        res.status(400).json({ ok: false, message: "ID data tidak valid." });
+        return;
+    }
+    await prisma.scraped_maps.delete({ where: { id } });
+    res.status(204).send();
+};

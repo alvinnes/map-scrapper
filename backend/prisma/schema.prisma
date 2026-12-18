@@ -15,6 +15,7 @@ model scraped_maps {
   address   String?  @db.VarChar(300)
   phone     String?  @db.VarChar(100)
   link_wa   String?  @db.VarChar(1000)
+  chatted   Boolean  @default(false)
   timestamp DateTime @default(now()) @db.Timestamp(0)
 }
 

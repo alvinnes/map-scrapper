@@ -12,7 +12,7 @@ import cors from "cors";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import upload from "./utils/multer.js";
-import { getFile } from "./middleware/getFile.js";
+import { deleteMap, getFile, markAsChatted } from "./middleware/getFile.js";
 import uplaodFile from "./middleware/uploadFile.js";
 
 const app: Express = express();
@@ -31,6 +31,8 @@ const prisma = new PrismaClient({
 });
 
 app.get("/api/maps", getFile);
+app.patch("/api/maps/:id/chatted", markAsChatted);
+app.delete("/api/maps/:id", deleteMap);
 app.post("/api/upload", upload.single("file_maps"), uplaodFile);
 
 app.use((error: Error, req: Request, res: Response, _next: NextFunction) => {
