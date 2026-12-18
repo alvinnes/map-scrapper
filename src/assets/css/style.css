@@ -6,6 +6,21 @@
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/playfair-display";
 
+/* Keep narrow screens anchored to supported 320px mobile layout. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+@media (max-width: 319px) {
+  html,
+  body,
+  #root {
+    min-width: 320px;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
